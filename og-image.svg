@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="acento" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E88C"/>
+      <stop offset="60%" stop-color="#00D97E"/>
+      <stop offset="100%" stop-color="#00B368"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="#FAFAF7"/>
+
+  <g transform="translate(140, 220)" filter="url(#sombra)">
+    <rect x="-40" y="-60" width="340" height="200" rx="32" fill="#FFFFFF" stroke="rgba(13,13,15,0.08)"/>
+
+    <circle cx="10" cy="40" r="24" fill="url(#acento)"/>
+    <rect x="60" y="16" width="130" height="48" rx="24" fill="url(#acento)"/>
+    <circle cx="245" cy="40" r="24" fill="url(#acento)"/>
+  </g>
+
+  <g transform="translate(520, 230)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="130" font-weight="700" fill="#0D0D0F" letter-spacing="-5">Código</text>
+    <text x="0" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="130" font-weight="700" fill="url(#acento)" letter-spacing="-5">Morse</text>
+
+    <rect x="0" y="180" width="70" height="4" fill="url(#acento)" rx="2"/>
+
+    <text x="0" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="28" font-weight="500" fill="#535357">Manual interactivo</text>
+    <text x="0" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="20" fill="#8C8C92">Alfabeto · Escucha · Ritmo · Traductor</text>
+  </g>
+
+  <text x="600" y="590" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" font-weight="500" fill="#8C8C92" letter-spacing="2">MORSY.NETLIFY.APP</text>
+</svg>

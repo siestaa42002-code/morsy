@@ -1,0 +1,13 @@
+{
+  "name": "Morsy",
+  "short_name": "Morsy",
+  "description": "Aprende código Morse con ejercicios interactivos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!--
+  Morsy - Aprende código Morse
+  Autor: siestaa42002-code
+  Repositorio: https://github.com/siestaa42002-code/morsy
+  Sitio: https://morsy.netlify.app
+  Año: 2026
+  Licencia: MIT (ver LICENSE)
+-->
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aprende código Morse con ejercicios interactivos." />
+  <meta name="theme-color" content="#FAFAF7" />
+  <meta name="author" content="siestaa42002-code" />
+  <meta name="copyright" content="2026 siestaa42002-code" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Morsy" />
+  <meta property="og:title" content="Morsy · Aprende código Morse de forma interactiva" />
+  <meta property="og:description" content="Manual interactivo para aprender código Morse. Seis ejercicios, dos idiomas, funciona sin conexión." />
+  <meta property="og:image" content="https://morsy.netlify.app/og-image.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://morsy.netlify.app" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Morsy · Aprende código Morse" />
+  <meta name="twitter:description" content="Manual interactivo para aprender código Morse. Seis ejercicios, dos idiomas." />
+  <meta name="twitter:image" content="https://morsy.netlify.app/og-image.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <title>Morsy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="anuncioSr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-marca">
+        <div class="marca-icono" aria-hidden="true">
+          <span class="marca-punto"></span>
+          <span class="marca-raya"></span>
+          <span class="marca-punto"></span>
+        </div>
+        <span class="marca-nombre">morsy</span>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist">
+        <button class="nav-item active" data-view="alfabeto" role="tab" aria-selected="true">
+          <span class="nav-num">01</span>
+          <span class="nav-label" data-i18n="navAlfabeto">Alfabeto</span>
+        </button>
+        <button class="nav-item" data-view="aprender" role="tab" aria-selected="false">
+          <span class="nav-num">02</span>
+          <span class="nav-label" data-i18n="navAprender">Aprender</span>
+          <span class="nav-badge hidden" data-modo-badge="aprender">0</span>
+        </button>
+        <button class="nav-item" data-view="escuchar" role="tab" aria-selected="false">
+          <span class="nav-num">03</span>
+          <span class="nav-label" data-i18n="navEscuchar">Escuchar</span>
+          <span class="nav-badge hidden" data-modo-badge="escuchar">0</span>
+        </button>
+        <button class="nav-item" data-view="escribir" role="tab" aria-selected="false">
+          <span class="nav-num">04</span>
+          <span class="nav-label" data-i18n="navEscribir">Escribir</span>
+          <span class="nav-badge hidden" data-modo-badge="escribir">0</span>
+        </button>
+        <button class="nav-item" data-view="traductor" role="tab" aria-selected="false">
+          <span class="nav-num">05</span>
+          <span class="nav-label" data-i18n="navTraductor">Traductor</span>
+        </button>
+        <button class="nav-item" data-view="cronometro" role="tab" aria-selected="false">
+          <span class="nav-num">06</span>
+          <span class="nav-label" data-i18n="navCronometro">Reto</span>
+          <span class="nav-badge hidden" data-modo-badge="reto">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="dropdown" id="dropdownIdioma">
+          <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false">
+            <span class="dropdown-value">ES</span>
+            <span class="dropdown-chevron" aria-hidden="true">▾</span>
+          </button>
+          <ul class="dropdown-menu" role="listbox" aria-label="Idioma">
+            <li role="option" data-value="es" class="selected">ES · Español</li>
+            <li role="option" data-value="en">EN · English</li>
+          </ul>
+        </div>
+        <button id="btnSonido" class="icon-btn" type="button" aria-label="Alternar sonido">
+          <span id="iconoSonido">♪</span>
+        </button>
+        <button id="btnTema" class="icon-btn" type="button" data-i18n-aria="cambiarTema" aria-label="Cambiar tema">
+          <span id="iconoTema">◐</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="contenido">
+      <div class="stats-dock">
+        <div class="stat-pill">
+          <span class="stat-label" data-i18n="statRacha">Racha</span>
+          <span class="stat-value" id="statRacha">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label" data-i18n="statMejor">Mejor</span>
+          <span class="stat-value" id="statMejor">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label" data-i18n="statAciertos">Aciertos</span>
+          <span class="stat-value" id="statAciertos">0%</span>
+        </div>
+      </div>
+
+      <section class="hero">
+        <p class="cintillo">
+          <span class="cursor-morse" aria-hidden="true"></span>
+          <span data-i18n="cintilloHero">Manual interactivo</span>
+        </p>
+        <h1 class="hero-titulo">
+          <span data-i18n="heroTitular">Código</span>
+          <em data-i18n="heroTitularAcento" class="acento">Morse</em>
+        </h1>
+        <p class="hero-volante" data-i18n="heroVolante">
+          Seis ejercicios para reconocer, escuchar y trazar el ritmo. En español e inglés.
+        </p>
+      </section>
+
+      <section id="vistaAlfabeto" class="vista" aria-label="Alfabeto morse">
+        <header class="vista-encabezado">
+          <span class="vista-numero">01</span>
+          <h2 class="vista-titulo" data-i18n="seccionAlfabetoTitulo">El alfabeto</h2>
+          <p class="vista-desc" data-i18n="seccionAlfabetoDesc">
+            Pasa el cursor o toca cualquier caracter para verlo y oírlo.
+          </p>
+        </header>
+        <div class="filtros">
+          <button class="filtro active" data-categoria="letras" data-i18n="filtroLetras">Letras</button>
+          <button class="filtro" data-categoria="numeros" data-i18n="filtroNumeros">Números</button>
+          <button class="filtro" data-categoria="puntuacion" data-i18n="filtroPuntuacion">Puntuación</button>
+        </div>
+        <div id="alfabetoGrid" class="alfabeto-grid"></div>
+        <article class="caracter-detalle" id="caracterDestacado" hidden>
+          <div class="info-caracter-bloque">
+            <span class="info-label" data-i18n="infoLabel">Caracter</span>
+            <span class="info-caracter" id="caracterTexto"></span>
+          </div>
+          <div class="info-codigo-bloque">
+            <div class="codigo-grande" id="codigoDestacado"></div>
+            <button id="btnReproducirDestacado" class="btn-audio btn-audio-mini" type="button">
+              <span class="btn-audio-icono" aria-hidden="true">▶</span>
+              <span data-i18n="infoReproducir">Reproducir sonido</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section id="vistaAprender" class="vista hidden" aria-label="Modo aprender">
+        <header class="vista-encabezado">
+          <span class="vista-numero">02</span>
+          <h2 class="vista-titulo" data-i18n="seccionAprenderTitulo">Reconocer un código</h2>
+          <p class="vista-desc" data-i18n="seccionAprenderDesc">
+            Identifica el caracter que corresponde al código mostrado.
+          </p>
+        </header>
+        <div class="nivel-fila">
+          <span class="cintillo-mini" data-i18n="nivelLabel">Nivel</span>
+          <div class="dropdown" id="dropdownNivel">
+            <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false">
+              <span class="dropdown-value">01 · Seis primeras</span>
+              <span class="dropdown-chevron" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" role="listbox" aria-label="Nivel">
+              <li role="option" data-value="1" class="selected" data-i18n="nivel1">01 · Seis primeras</li>
+              <li role="option" data-value="2" data-i18n="nivel2">02 · Diez comunes</li>
+              <li role="option" data-value="3" data-i18n="nivel3">03 · Alfabeto completo</li>
+              <li role="option" data-value="4" data-i18n="nivel4">04 · Con números</li>
+              <li role="option" data-value="5" data-i18n="nivel5">05 · Todo</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ejercicio">
+          <div class="codigo-grande" id="codigoAprender"></div>
+          <p class="pregunta" data-i18n="preguntaCaracter">¿Qué caracter es este?</p>
+          <div id="opcionesAprender" class="opciones"></div>
+          <p id="feedbackAprender" class="feedback"></p>
+        </div>
+      </section>
+
+      <section id="vistaEscuchar" class="vista hidden" aria-label="Modo escuchar">
+        <header class="vista-encabezado">
+          <span class="vista-numero">03</span>
+          <h2 class="vista-titulo" data-i18n="seccionEscucharTitulo">Escuchar y responder</h2>
+          <p class="vista-desc" data-i18n="seccionEscucharDesc">
+            Escucha el código y elige el caracter correcto entre las opciones.
+          </p>
+        </header>
+        <div class="ejercicio">
+          <button id="btnReproducirEscucha" class="btn-audio" type="button">
+            <span class="btn-audio-icono" aria-hidden="true">▶</span>
+            <span data-i18n="btnReproducirEscucha">Reproducir de nuevo</span>
+          </button>
+          <div class="controles-velocidad">
+            <button id="btnVelocidad" class="btn-fantasma" type="button" data-i18n="btnMasLento">Más lento</button>
+          </div>
+          <div id="opcionesEscuchar" class="opciones"></div>
+          <p id="feedbackEscuchar" class="feedback"></p>
+        </div>
+      </section>
+
+      <section id="vistaEscribir" class="vista hidden" aria-label="Modo escribir">
+        <header class="vista-encabezado">
+          <span class="vista-numero">04</span>
+          <h2 class="vista-titulo" data-i18n="seccionEscribirTitulo">Escribir con ritmo</h2>
+          <p class="vista-desc" data-i18n="seccionEscribirDesc">
+            Mantén pulsado el botón grande. Pulsación corta es punto, pulsación larga es raya.
+          </p>
+        </header>
+        <div class="ejercicio">
+          <div class="prompt-caracter" id="promptEscribir">e</div>
+          <div class="codigo-esperado">
+            <span class="cintillo-mini" data-i18n="esperado">Esperado</span>
+            <span class="codigo-mini" id="codigoEsperado">.</span>
+          </div>
+          <div class="codigo-esperado">
+            <span class="cintillo-mini" data-i18n="tuIntento">Tu intento</span>
+            <span class="codigo-mini codigo-intento" id="codigoIntento">&nbsp;</span>
+          </div>
+          <button
+            id="tapButton"
+            class="tap-button"
+            type="button"
+            aria-label="Mantén pulsado para escribir código morse">
+            <span data-i18n="tapAqui">Pulsa aquí</span>
+          </button>
+          <div class="acciones">
+            <button id="btnComprobarEscribir" class="btn-primario" type="button" data-i18n="btnComprobar">Comprobar</button>
+            <button id="btnLimpiarEscribir" class="btn-fantasma" type="button" data-i18n="btnLimpiar">Limpiar</button>
+          </div>
+          <p id="feedbackEscribir" class="feedback"></p>
+        </div>
+      </section>
+
+      <section id="vistaTraductor" class="vista hidden" aria-label="Traductor">
+        <header class="vista-encabezado">
+          <span class="vista-numero">05</span>
+          <h2 class="vista-titulo" data-i18n="seccionTraductorTitulo">Traductor</h2>
+          <p class="vista-desc" data-i18n="seccionTraductorDesc">
+            Escribe texto o pega código Morse para convertir en tiempo real.
+          </p>
+        </header>
+        <div class="traductor">
+          <div class="traductor-bloque">
+            <span class="cintillo-mini" data-i18n="labelTexto">Texto</span>
+            <textarea id="traductorTexto" data-i18n-placeholder="placeholderTexto" placeholder="Escribe aquí..." rows="6"></textarea>
+          </div>
+          <div class="traductor-bloque">
+            <span class="cintillo-mini" data-i18n="labelMorse">Morse</span>
+            <textarea id="traductorMorse" data-i18n-placeholder="placeholderMorse" placeholder="Pega código morse aquí..." rows="6"></textarea>
+            <div class="acciones">
+              <button id="btnCopiarMorse" class="btn-fantasma" type="button" data-i18n="btnCopiar">Copiar</button>
+              <button id="btnReproducirTraductor" class="btn-primario" type="button" data-i18n="btnReproducirTraductor">Reproducir Morse</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vistaCronometro" class="vista hidden" aria-label="Reto cronometrado">
+        <header class="vista-encabezado">
+          <span class="vista-numero">06</span>
+          <h2 class="vista-titulo" data-i18n="seccionRetoTitulo">Contra el reloj</h2>
+          <p class="vista-desc" data-i18n="seccionRetoDesc">
+            Identifica el mayor número de códigos en 60 segundos.
+          </p>
+        </header>
+        <div class="ejercicio">
+          <dl class="reto-stats">
+            <div class="reto-stat">
+              <dt data-i18n="retoSegundos">segundos</dt>
+              <dd><span id="retoTiempo">60</span></dd>
+            </div>
+            <div class="reto-stat">
+              <dt data-i18n="retoAciertosLabel">aciertos</dt>
+              <dd><span id="retoAciertos">0</span></dd>
+            </div>
+            <div class="reto-stat">
+              <dt data-i18n="retoFallosLabel">fallos</dt>
+              <dd><span id="retoFallos">0</span></dd>
+            </div>
+          </dl>
+          <div id="retoArea">
+            <button id="btnIniciarReto" class="btn-primario btn-grande" type="button" data-i18n="btnEmpezarReto">Empezar reto</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-firma">
+          <span data-i18n="firmaHecho">Hecho por</span>
+          <a class="firma-nombre" href="https://github.com/siestaa42002-code" target="_blank" rel="noopener">siestaa42002-code</a>
+        </div>
+        <div class="footer-meta">
+          <span id="anioActual"></span>
+          <a href="#" id="linkInstall" class="hidden" data-i18n="instalar">Instalar app</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="traducciones.js"></script>
+  <script src="morse-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
